@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lazy-AI | Profesyonel Erteleme Asistanı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Modak&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Chakra Petch', 'sans-serif'],
+                        logo: ['Modak', 'system-ui'],
+                    },
+                    colors: {
+                        lazy: {
+                            purple: '#9D00FF',
+                            mint: '#00FF9D',
+                            yellow: '#FFEA00',
+                            dark: '#121212'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes float-lazy {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+        .lazy-item {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: fall-lazy 3s linear forwards;
+        }
+        @keyframes fall-lazy {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+        .brutalist-card {
+            border: 5px solid black;
+            box-shadow: 12px 12px 0px 0px black;
+        }
+        .active-btn:active {
+            transform: translate(6px, 6px);
+            box-shadow: 0px 0px 0px 0px black;
+        }
+        body {
+            background-color: #f0f0f0;
+            background-image: radial-gradient(#ccc 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .glitch-hover:hover {
+            animation: glitch 0.2s infinite;
+        }
+        @keyframes glitch {
+            0% { transform: translate(2px, 2px); }
+            50% { transform: translate(-2px, -2px); }
+            100% { transform: translate(2px, -2px); }
+        }
+    </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col items-center justify-center p-4">
+
+    <!-- Animasyon Konteynırı -->
+    <div id="animation-layer" class="fixed inset-0 pointer-events-none z-50"></div>
+
+    <!-- Üst Bar -->
+    <div class="fixed top-0 w-full bg-black text-lazy-mint p-2 font-bold uppercase text-[10px] tracking-[0.4em] text-center z-[60]">
+        DİKKAT: BU SİTEYİ KULLANIRKEN ÇALIŞMA İSTEĞİNİZ %100 KAYBOLABİLİR • ERTELEMEK SANATTIR • BUGÜNÜN İŞİNİ ASLA BUGÜN YAPMA
+    </div>
+
+    <!-- Main SaaS Card -->
+    <div class="max-w-3xl w-full relative z-10 space-y-8 text-center">
+        
+        <!-- Logo -->
+        <div class="space-y-2">
+            <h1 class="font-logo text-7xl md:text-9xl text-lazy-purple drop-shadow-[8px_8px_0px_rgba(0,0,0,1)] glitch-hover cursor-pointer">
+                LAZY-AI
+            </h1>
+            <div class="bg-lazy-yellow border-4 border-black inline-block px-4 py-1 font-bold -rotate-2">
+                Dünyanın En Üşengeç SaaS Platformu
+            </div>
+        </div>
+
+        <!-- Input Section -->
+        <div id="input-area" class="bg-white brutalist-card p-8 md:p-12 space-y-8">
+            <div class="text-left space-y-4">
+                <label class="block font-black uppercase text-xl italic underline decoration-lazy-purple">Yapman gereken ama asla yapmayacağın iş:</label>
+                <input type="text" id="task-input" placeholder="Örn: Sunum hazırlamak, spor yapmak, evi temizlemek..." 
+                       class="w-full bg-gray-100 border-4 border-black p-4 text-xl font-bold focus:bg-lazy-mint/10 focus:outline-none transition-all">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <button id="generate-excuse" class="bg-lazy-purple text-white p-6 text-2xl font-black uppercase brutalist-card active-btn hover:bg-black transition-all">
+                    BAHANE ÜRET 💤
+                </button>
+                <button id="run-away" class="bg-lazy-mint text-black p-6 text-2xl font-black uppercase brutalist-card active-btn hover:bg-white transition-all">
+                    SORUMLULUKTAN KAÇ 🏃‍♂️
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Section (Hidden) -->
+        <div id="result-area" class="hidden bg-black text-white p-10 brutalist-card relative overflow-hidden">
+            <div class="absolute -top-10 -left-10 text-[120px] opacity-10 font-black">ZZZ</div>
+            
+            <h3 class="text-lazy-yellow font-black uppercase tracking-widest mb-2">ERTELEME STRATEJİN HAZIR:</h3>
+            <div id="final-excuse" class="text-3xl md:text-5xl font-black uppercase leading-tight mb-8 text-white">
+                "BİLGİSAYARIMIN RUHU ŞU AN TATİLDE."
+            </div>
+            
+            <div class="bg-lazy-purple/20 p-4 border-l-4 border-lazy-purple text-left italic">
+                <span class="font-black text-lazy-purple">PRO İPUCU:</span> <span id="lazy-tip">Bu bahaneyi söylerken gözlerini hafifçe kıs ve çok yorgunmuş gibi davran.</span>
+            </div>
+
+            <button onclick="location.reload()" class="mt-8 w-full bg-lazy-yellow text-black p-4 font-black uppercase brutalist-card active-btn">
+                BAŞKA BİR İŞİ DAHA ERTELE
+            </button>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="grid grid-cols-3 gap-4">
+            <div class="bg-white p-4 border-4 border-black shadow-[4px_4px_0px_0px_black]">
+                <div class="text-[10px] font-black uppercase">Kurtarılan Saat</div>
+                <div class="text-2xl font-black">∞</div>
+            </div>
+            <div class="bg-white p-4 border-4 border-black shadow-[4px_4px_0px_0px_black]">
+                <div class="text-[10px] font-black uppercase">Yorgunluk</div>
+                <div class="text-2xl font-black">%400</div>
+            </div>
+            <div class="bg-white p-4 border-4 border-black shadow-[4px_4px_0px_0px_black]">
+                <div class="text-[10px] font-black uppercase">Motivasyon</div>
+                <div class="text-2xl font-black">Yok</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const excuses = [
+            { text: "Merkür retrosu var, bu işi yaparsam evren çöker.", tip: "Kozmik bir kurban olduğun için kimse sana kızamaz." },
+            { text: "Wi-Fi kablomun rengi bugün modumu çok düşürüyor.", tip: "Estetik kaygıların her şeyden önemli, bunu vurgula." },
+            { text: "Faremin sol tıkı depresyona girdi, tıklayamıyorum.", tip: "Teknolojik aletlerine karşı aşırı empatik biri olduğunu göster." },
+            { text: "Yapacağım işin felsefesini henüz tam olarak oturtamadım.", tip: "Derin bir düşünür gibi davran, boş boş duvara bak." },
+            { text: "Yaratıcılığım şu an Hawaii'de tatil yapıyor.", tip: "Gelince ilk sana haber vereceğim de ve uyu." },
+            { text: "Klavye tuşlarımın dizilimi bugün çok agresif duruyor.", tip: "Kendini güvende hissetmediğini söyleyerek odadan kaç." }
+        ];
+
+        const animationLayer = document.getElementById('animation-layer');
+        const generateBtn = document.getElementById('generate-excuse');
+        const runBtn = document.getElementById('run-away');
+        const inputArea = document.getElementById('input-area');
+        const resultArea = document.getElementById('result-area');
+        const finalExcuse = document.getElementById('final-excuse');
+        const lazyTip = document.getElementById('lazy-tip');
+
+        function spawnLaziness() {
+            const items = ['🍕', '🛌', '🎮', '🍦', '😴', '💤', '📺', '🏖️', '🍔'];
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'lazy-item text-5xl';
+                    el.innerText = items[Math.floor(Math.random() * items.length)];
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                    animationLayer.appendChild(el);
+                    setTimeout(() => el.remove(), 3000);
+                }, i * 50);
+            }
+        }
+
+        generateBtn.addEventListener('click', () => {
+            const val = document.getElementById('task-input').value;
+            if(!val) {
+                alert("ÖNCE ERTELEYECEĞİN BİR ŞEY YAZ!");
+                return;
+            }
+
+            inputArea.classList.add('hidden');
+            spawnLaziness();
+            
+            setTimeout(() => {
+                resultArea.classList.remove('hidden');
+                const random = excuses[Math.floor(Math.random() * excuses.length)];
+                finalExcuse.innerText = `"${random.text}"`;
+                lazyTip.innerText = random.tip;
+            }, 1000);
+        });
+
+        runBtn.addEventListener('click', () => {
+            spawnLaziness();
+            document.body.style.transform = "scale(0.1) rotate(720deg)";
+            document.body.style.transition = "all 2s ease-in";
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                location.reload();
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
